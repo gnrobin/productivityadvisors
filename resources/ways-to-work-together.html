@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ways to Work Together · Productivity Advisors</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<meta name="author" content="Productivity Advisors">
+
+<meta name="description" content="Three ways to start with Productivity Advisors: align leaders in a half-day RevOps Reset, diagnose in four weeks, then build and run the roadmap.">
+<style>
+  :root {
+    --navy: #1E2761;
+    --navy-light: #3A4487;
+    --accent-bg: #F4F5FA;
+    --border: #E0E2EE;
+    --text: #21242E;
+    --muted: #5B6070;
+    --accent: #2F6FD6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Google Sans", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text); margin: 0; background: #fff;
+    font-size: 16px; line-height: 1.55;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 28px 24px 64px; }
+  .kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  h1 { color: var(--navy); font-size: 32px; line-height: 1.2; margin: 0 0 18px; }
+  h2 { color: var(--navy); font-size: 22px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  h3 { color: var(--navy); font-size: 16px; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .hero {
+    background: var(--navy); color: #fff; border-radius: 6px;
+    padding: 26px 30px; margin: 0 0 28px; font-size: 19px; line-height: 1.5;
+  }
+  .hero strong { color: #fff; }
+  .callout { background: var(--accent-bg); border-left: 4px solid var(--navy); padding: 14px 18px; margin: 16px 0; font-size: 15px; }
+  .callout strong { color: var(--navy); }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 10px 14px; font-weight: 600; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--accent-bg); }
+  td.stage { white-space: nowrap; color: var(--navy); font-weight: 600; width: 1%; }
+
+  /* phase jump nav */
+  .jump { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 8px; }
+  .jump a { display: block; text-decoration: none; border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: 4px; padding: 10px 12px; color: var(--navy); font-weight: 600; font-size: 14px; }
+  .jump a small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .jump a:hover { background: var(--accent-bg); }
+
+  /* phase blocks */
+  .stage-h { display: flex; align-items: center; gap: 12px; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  .stage-h h2 { margin: 0; padding: 0; border: 0; }
+  .stage-h .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .stage-h .days { margin-left: auto; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .purpose { font-size: 17px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0; }
+  .box { border: 1px solid var(--border); border-radius: 4px; padding: 4px 16px 10px; min-width: 0; }
+  .box h3 { margin-top: 12px; }
+  .box ul { font-size: 15px; }
+  .box.warn { border-left: 4px solid #C9822B; }
+  .box .tw table { margin: 8px 0; font-size: 14px; }
+  .box .tw th, .box .tw td { padding: 8px 10px; }
+  .meta { font-size: 15px; color: var(--muted); }
+  .meta strong { color: var(--text); }
+  .footnote { margin-top: 40px; font-size: 13px; color: var(--muted); }
+  a { color: var(--navy-light); }
+
+  /* diagnostic checklist */
+  .checks { list-style: none; padding: 0; }
+  .checks li { position: relative; padding-left: 24px; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 12px; height: 12px; border: 1.5px solid var(--navy-light); border-radius: 2px; }
+
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 8px 0; }
+  .lens-q { color: var(--muted); font-size: 15px; margin: 4px 0 8px; }
+  .box .out { font-size: 15px; }
+  .box .out b { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .score { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 13px; }
+  .s1 { background: #B5442F; } .s2 { background: #C9822B; } .s3 { background: #3C8D5A; } .s4 { background: var(--navy); }
+
+  @media (max-width: 640px) {
+    .glance thead { display: none; }
+    .glance tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .glance td { display: block; border: 0; padding: 3px 14px; background: transparent !important; }
+    .glance td:not(:first-child)::before { content: attr(data-l) ": "; color: var(--muted); font-size: 13px; }
+    .three { grid-template-columns: 1fr; }
+    .container { padding: 20px 16px 48px; }
+    h1 { font-size: 26px; }
+    .hero { padding: 20px; font-size: 17px; }
+    .two { grid-template-columns: 1fr; }
+    .jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stage-h { flex-wrap: wrap; }
+    .stage-h .days { margin-left: 0; flex-basis: 100%; }
+  }
+  @media print {
+    .jump { display: none; }
+    h2 { break-after: avoid; }
+    table, .box, .callout, li { break-inside: avoid; }
+    .stage-sec { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<!-- Productivity Advisors brand bar (hidden when the page is shown inside the site's viewer) -->
+<style>
+html.pa-framed .pa-bar{display:none}
+html:not(.pa-framed) body{padding-top:0!important}
+.pa-bar{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;font-family:"Google Sans","Product Sans",-apple-system,"Segoe UI",sans-serif;position:relative;z-index:5;margin-bottom:24px}
+.pa-bar .pa-stripe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:3px}
+.pa-bar .pa-row{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid #ECEDE8}
+.pa-bar a{color:#3B3B3D;text-decoration:none;font-size:14px;line-height:1.2}
+.pa-bar .pa-home{display:flex;align-items:center;gap:10px;font-weight:500}
+.pa-bar .pa-home img{height:24px;width:auto;display:block}
+.pa-bar .pa-home b{color:#5D8A25;font-weight:600}
+.pa-bar .pa-back{margin-left:auto;font-size:13px;color:#55574F;border:1px solid #E6E7E1;border-radius:20px;padding:6px 14px}
+.pa-bar .pa-back:hover{border-color:#A9C584;color:#3F6118}
+.pa-bar a:focus-visible{outline:2px solid #5D8A25;outline-offset:2px;border-radius:6px}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('pa-framed');</script>
+<div class="pa-bar"><div class="pa-stripe" aria-hidden="true"><span style="background:#5D8A25"></span><span style="background:#CA4F2E"></span><span style="background:#3B3B3D"></span><span style="background:#D4B42B"></span></div>
+<div class="pa-row"><a class="pa-home" href="../index.html"><img src="../assets/pa-wordmark.png" alt="Productivity Advisors"></a><a class="pa-back" href="../index.html#resources">All resources</a></div></div>
+
+<div class="container">
+
+  <div class="kicker">Engagement model · Three steps</div>
+  <h1>Ways to Work Together</h1>
+
+  <div class="hero">
+    Most teams don't need a big project on day one. They need to agree on the problem, see it clearly, and then fix it. Each step below stands on its own, and each one sets up the next. <strong>Start wherever you are.</strong>
+  </div>
+
+  <nav class="jump" aria-label="Sections">
+    <a href="#align">1. Align<small>The RevOps Reset</small></a>
+    <a href="#diagnose">2. Diagnose<small>The Diagnostic</small></a>
+    <a href="#deliver">3. Deliver<small>Build and run it</small></a>
+    <a href="#start">Where to start<small>Find your step</small></a>
+    <a href="#method">How we work<small>Data, automation, AI</small></a>
+  </nav>
+
+  <h2>The Three Steps at a Glance</h2>
+  <div class="tw"><table class="glance">
+    <thead><tr><th>Step</th><th>Time</th><th>Who's in it</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Step" class="stage">1. Align</td><td data-l="Time">Half day · fixed fee</td><td data-l="Who's in it">CEO or CRO and 5 to 10 functional leaders</td><td data-l="What you get">Three agreed priorities, each with an owner and a next step</td></tr>
+      <tr><td data-l="Step" class="stage">2. Diagnose</td><td data-l="Time">4 weeks · fixed fee</td><td data-l="Who's in it">Leaders, process owners and system access</td><td data-l="What you get">A 12-area scorecard and a roadmap of what to fix, buy or hire</td></tr>
+      <tr><td data-l="Step" class="stage">3. Deliver</td><td data-l="Time">Monthly to 6 months</td><td data-l="Who's in it">Your team, with us building or advising</td><td data-l="What you get">Shipped work, documented and handed off so your team owns it</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- ALIGN -->
+  <section class="stage-sec" id="align">
+  <div class="stage-h"><div class="num">1</div><h2>Align: The RevOps Reset</h2><span class="days">Half day · fixed fee</span></div>
+  <p class="purpose"><strong>Goal:</strong> get every leader's version of the problem on the table, and leave agreed on what comes first.</p>
+  <div class="two">
+    <div class="box"><h3>How it runs</h3><ul>
+      <li><strong>Prep interviews.</strong> A 30 to 45 minute one-on-one with each leader, so everyone is heard privately before the room meets.</li>
+      <li><strong>Honest current state.</strong> What's actually broken versus what people complain about, reflected back from the interviews.</li>
+      <li><strong>Align and commit.</strong> Disagreements worked through openly, narrowed to three priorities with owners, plus a clear view of where AI helps and where it's noise.</li>
+    </ul></div>
+    <div class="box"><h3>You walk away with</h3><ul>
+      <li>A one-page plan: three priorities, each with an owner and a next step</li>
+      <li>A shared, honest read of where the revenue engine stands</li>
+      <li>A clear call on whether a Diagnostic is needed, and what it should cover</li>
+    </ul></div>
+  </div>
+  </section>
+
+  <!-- DIAGNOSE -->
+  <section class="stage-sec" id="diagnose">
+  <div class="stage-h"><div class="num">2</div><h2>Diagnose: The Diagnostic</h2><span class="days">4 weeks · fixed fee</span></div>
+  <p class="purpose"><strong>Goal:</strong> find out what is actually broken before anyone spends real money on a hire or a tool.</p>
+  <div class="three">
+    <div class="box"><h3>People</h3><p class="lens-q">Who owns what, and is the team bought in?</p>
+      <p class="out"><b>Produces</b>Stakeholder findings and a pain-point heat map by role and stage.</p></div>
+    <div class="box"><h3>Process</h3><p class="lens-q">How do deals, hand-offs and data really move?</p>
+      <p class="out"><b>Produces</b>As-is and future-state swim lane maps from lead to cash.</p></div>
+    <div class="box"><h3>Systems</h3><p class="lens-q">Do the tools support the work or get in its way?</p>
+      <p class="out"><b>Produces</b>A Salesforce audit, with findings ranked by business impact.</p></div>
+  </div>
+  <div class="callout"><strong>It ends with</strong> a 12-area scorecard backed by evidence, a roadmap of quick wins and bigger bets tagged fix, buy or hire, and a readout with your leadership team.</div>
+  </section>
+
+  <!-- DELIVER -->
+  <section class="stage-sec" id="deliver">
+  <div class="stage-h"><div class="num">3</div><h2>Deliver: Build and Run It</h2><span class="days">Three models</span></div>
+  <p class="purpose"><strong>Goal:</strong> carry out the roadmap in the shape that fits your team.</p>
+  <div class="three">
+    <div class="box"><h3>Strategic Implementation</h3><p class="lens-q">3 to 6 months</p>
+      <p class="out">One high-impact build: a new org or re-architecture, quoting workflow, comp and territory design, pipeline and forecast redesign, or the full lead-to-customer journey. Built with your team and documented for handoff.</p>
+      <p class="out"><b>Best when</b>The roadmap names one big thing to build.</p></div>
+    <div class="box"><h3>Fractional RevOps</h3><p class="lens-q">Part-time, ongoing</p>
+      <p class="out">For teams without the function yet. We own revenue operations part-time (cadence, system roadmap, administration, reporting and enablement) and build toward the day you hire someone full-time.</p>
+      <p class="out"><b>Best when</b>There's no RevOps owner today.</p></div>
+    <div class="box"><h3>Advisory Retainer</h3><p class="lens-q">Monthly</p>
+      <p class="out">A thinking partner for your RevOps or Sales Ops leader: roadmap planning, prioritization, pressure-testing decisions and coaching. Your team does the work. We help make the calls easier to get right.</p>
+      <p class="out"><b>Best when</b>You have a leader who wants a sparring partner.</p></div>
+  </div>
+  </section>
+
+  <!-- WHERE TO START -->
+  <section class="stage-sec" id="start">
+  <div class="stage-h"><div class="num">✓</div><h2>Where to Start</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>If this sounds like you</th><th>Start with</th></tr></thead>
+    <tbody>
+      <tr><td>Every leader has a different story about why revenue isn't where it should be</td><td class="stage">The RevOps Reset</td></tr>
+      <tr><td>Nobody trusts the forecast, and you can't tell if you need a tool, a fix or a hire</td><td class="stage">The Diagnostic</td></tr>
+      <tr><td>You know what to build: a new org, CPQ, comp plans, a forecast rebuild</td><td class="stage">Strategic Implementation</td></tr>
+      <tr><td>You've outgrown spreadsheets but aren't ready for a full-time RevOps hire</td><td class="stage">Fractional RevOps</td></tr>
+      <tr><td>You have a capable ops leader who wants a senior second opinion</td><td class="stage">Advisory Retainer</td></tr>
+    </tbody>
+  </table></div>
+  </section>
+
+  <!-- METHOD -->
+  <h2 id="method">How the Work Is Run</h2>
+  <p>Every engagement follows the same order, from our <a href="../index.html#r-parachuting-in" target="_top">Parachuting In</a> playbook: data, then automation, then AI, with a gate between each step.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>The gate to pass before moving on</th></tr></thead>
+    <tbody>
+      <tr><td class="stage">1. Foundation</td><td>Pipeline and bookings reconcile to Finance</td></tr>
+      <tr><td class="stage">2. Automation</td><td>Hand-offs between Sales, Delivery and Finance run without spreadsheets</td></tr>
+      <tr><td class="stage">3. AI-assisted</td><td>Each use case beats its baseline on an agreed metric</td></tr>
+      <tr><td class="stage">4. Agentic</td><td>Every agent has an eval set and an error budget</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The Takeaway</h2>
+  <div class="hero">
+    Agree on the problem, see it clearly, then fix it. Each step is fixed-scope and useful on its own, so you only commit to the next one when the last one has earned it. <strong>Earn the next step, then take it.</strong>
+  </div>
+
+  <h2>Want to Talk About Where to Start?</h2>
+  <p>Greg Robin has spent 15+ years in revenue operations, Salesforce architecture and GTM systems, after starting his career in investment banking. He owned Udemy's GTM systems through its growth from $5M to $150M+ ARR and 10 to 350 reps, and led revenue operations at Cargomatic. Reach out at <strong>greg@productivityadvisors.com</strong></p>
+
+  <p class="footnote">Productivity Advisors &middot; December 2026</p>
+
+</div>
+</body>
+</html>
